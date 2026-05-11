@@ -1,7 +1,8 @@
-#include <iostream>
 #include <gtest/gtest.h>
-#include <cstring>
+#include <iostream>
 #include <vector>
+#include <algorithm>
+#include <cstring>
 
 extern "C" {
 #include "collections/arraylist.h"
@@ -350,7 +351,7 @@ TEST_F(arraylist_test, capacity_growth_strategy) {
     for (int i = 0; i < 100; ++i) {
         int* ptr = (int*)arraylist_push_back(&list, sizeof(int));
         *ptr = i;
-    
+
         if (list.capacity > prev_capacity) {
             // Capacity should at least double
             ASSERT_GE(list.capacity, prev_capacity * 2);

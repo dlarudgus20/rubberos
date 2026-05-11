@@ -1,11 +1,11 @@
 #pragma once
 
 struct rbtree_node {
+    int key;
+    int color;
     struct rbtree_node* parent;
     struct rbtree_node* left;
     struct rbtree_node* right;
-    int color;
-    int key;
 };
 
 struct rbtree {
